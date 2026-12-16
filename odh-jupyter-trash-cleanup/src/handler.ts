@@ -34,12 +34,22 @@ export async function requestAPI<T>(
     try {
       data = JSON.parse(data);
     } catch {
-      console.log('Not a JSON response body.', response);
+      // Avoid logging the Response object (CWE-532); headers may contain secrets.
+      console.warn('JSON parse failed:', {
+        status: response.status,
+        statusText: response.statusText,
+        url: response.url
+      });
+      // Deterministic shape so callers can detect non-JSON payloads.
+      data = { raw: data };
     }
   }
 
   if (!response.ok) {
-    throw new ServerConnection.ResponseError(response, data.message || data);
+    throw new ServerConnection.ResponseError(
+      response,
+      data.message || data.raw || data
+    );
   }
 
   return data;
