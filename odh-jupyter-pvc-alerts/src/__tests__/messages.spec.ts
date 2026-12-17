@@ -27,11 +27,11 @@ function frenchBundle(): Gettext {
         language: 'fr',
         pluralForms: 'nplurals=2; plural=(n > 1);'
       },
-      'Notebook storage: %1% used (%2 available). Free up space to avoid problems saving your work.':
+      'Notebook storage: %1% used (%2 available). You might not be able to save your work if storage fills up.':
         ['Stockage : %2 disponibles, %1% utilisés. Libérez de l’espace.'],
       '%2 byte': ['%2 octet', '%2 octets'],
       'How to free up notebook storage': ['Comment libérer du stockage'],
-      'Use the file browser to remove files you no longer need, then empty the Trash to release the space. Keep a copy of anything important before emptying the Trash; this cannot be undone. If you need to keep your files, ask your administrator whether more storage is available. Storage location: %1. The alert measures the storage containing this location, not just the files in that folder.':
+      'Use the file browser to delete files you no longer need, then empty Trash to free space. Save anything important elsewhere before you empty Trash; you can\'t undo emptying Trash. To keep your files instead of deleting them, contact your administrator about additional storage. Storage location: %1. The storage limit applies to all files at %1, not only files in this project.':
         [
           'Emplacement : %1. Supprimez les fichiers inutiles puis videz la corbeille. Cette opération est irréversible.'
         ],
@@ -72,7 +72,7 @@ it('keeps the warning and next step within the toast text limit', () => {
   const message = storageWarning({ ...usage, path: '/long-path'.repeat(50) });
   expect(message).toBe(
     'Notebook storage: 95% used (5 GiB available). ' +
-      'Free up space to avoid problems saving your work.'
+      'You might not be able to save your work if storage fills up.'
   );
   expect(message.length).toBeLessThanOrEqual(140);
   expect(message).not.toContain('/long-path');
@@ -117,8 +117,10 @@ it('explains cleanup, data safety, and the storage location in the help dialog',
   });
   const calls = jest.mocked(showDialog).mock.calls;
   const body = calls[calls.length - 1][0]!.body;
-  expect(body).toContain('this cannot be undone');
-  expect(body).toContain('ask your administrator');
-  expect(body).toContain('not just the files in that folder');
+  expect(body).toContain("you can't undo emptying Trash");
+  expect(body).toContain('contact your administrator about additional storage');
+  expect(body).toContain(
+    'The storage limit applies to all files at /notebook, not only files in this project.'
+  );
   expect(Dialog.okButton).toHaveBeenCalledWith({ label: 'Close' });
 });

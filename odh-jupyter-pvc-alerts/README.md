@@ -10,8 +10,8 @@ permissions are required.
 - Checks storage after JupyterLab starts, then every **60 seconds** by default.
 - Shows a persistent JupyterLab warning at **90% usage** or higher, including
   the percentage used and available space in readable units.
-- Offers **How to free up space** for cleanup advice and the storage location.
-  Opening this help does not dismiss the warning or change any files.
+- Offers **How to free up notebook storage** for cleanup advice and the storage
+  location. Opening this help does not dismiss the warning or change any files.
 - Updates one notification instead of adding another on each check. Dismissing
   it silences the current high-usage episode until usage recovers. Reloading the
   page or changing settings starts a fresh check.
@@ -106,13 +106,15 @@ using the standard JupyterLab `overrides.json` settings mechanism under plugin I
 
 For example:
 
-> Notebook storage: 95% used (5 GiB available). Free up space to avoid problems saving your work.
+> Notebook storage: 95% used (5 GiB available). You might not be able to save your work if storage fills up.
 
-Choose **How to free up space** for details. Remove only files you no longer
-need, and keep a copy of anything important before emptying the Trash: that
-step permanently deletes its contents. If you need to keep your files, ask
-your administrator whether more storage is available. The extension does not
-resize storage or delete files for you.
+Choose **How to free up notebook storage** for details. Delete files you no
+longer need in the file browser, then empty Trash to free space. Save anything
+important elsewhere first; emptying Trash cannot be undone. To keep your files
+instead of deleting them, contact your administrator about additional storage.
+The storage limit applies to all files at the reported path, not only files in
+the current project. The extension does not resize storage or delete files for
+you.
 
 Small amounts of available space are shown in bytes, KiB, or MiB rather than
 rounded down to `0.00 GiB`. These are binary units: 1 GiB is 1024 MiB.

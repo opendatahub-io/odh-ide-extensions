@@ -41,14 +41,19 @@ test('warns on high usage and clears after storage recovers', async ({
   await expect(warning).toContainText('5 GiB available');
 
   // Help is keyboard accessible and does not silently dismiss the warning.
-  const help = page.getByRole('button', { name: 'How to free up space' });
+  const help = page.getByRole('button', {
+    name: 'How to free up notebook storage'
+  });
   await help.focus();
   await help.press('Enter');
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText('How to free up notebook storage');
   await expect(dialog).toContainText('Storage location: /notebook');
-  await expect(dialog).toContainText('this cannot be undone');
+  await expect(dialog).toContainText("you can't undo emptying Trash");
+  await expect(dialog).toContainText(
+    'The storage limit applies to all files at /notebook'
+  );
   await dialog.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(dialog).not.toBeVisible();
   await expect(warning).toBeVisible();

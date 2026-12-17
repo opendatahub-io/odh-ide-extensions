@@ -95,7 +95,7 @@ describe('StorageMonitor', () => {
     await flush();
     const options = jest.mocked(Notification.warning).mock.calls[0][1];
     const action = options!.actions![0];
-    expect(action.label).toBe('How to free up space');
+    expect(action.label).toBe('How to free up notebook storage');
 
     // The action should use the latest location, even if usage is unchanged.
     fetchUsage.mockResolvedValue({ ...usage(90), path: '/new-location' });
@@ -122,7 +122,7 @@ describe('StorageMonitor', () => {
     const [message, options] = jest.mocked(Notification.warning).mock.calls[0];
     expect(message).toMatch(/^\[translated\] Notebook storage:/);
     const action = options!.actions![0];
-    expect(action.label).toBe('[translated] How to free up space');
+    expect(action.label).toBe('[translated] How to free up notebook storage');
     expect(action.caption).toBe(
       '[translated] View the storage location and cleanup tips'
     );
