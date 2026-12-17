@@ -12,7 +12,7 @@ export function storageWarning(
     maximumFractionDigits: 1
   });
   return trans.__(
-    'Notebook storage: %1% used (%2 available). Free up space to avoid problems saving your work.',
+    'Notebook storage: %1% used (%2 available). You might not be able to save your work if storage fills up.',
     percent,
     formatBytes(usage.availableBytes, trans)
   );
@@ -25,7 +25,7 @@ export async function showStorageHelp(
   await showDialog({
     title: trans.__('How to free up notebook storage'),
     body: trans.__(
-      'Use the file browser to remove files you no longer need, then empty the Trash to release the space. Keep a copy of anything important before emptying the Trash; this cannot be undone. If you need to keep your files, ask your administrator whether more storage is available. Storage location: %1. The alert measures the storage containing this location, not just the files in that folder.',
+      'Use the file browser to delete files you no longer need, then empty Trash to free space. Save anything important elsewhere before you empty Trash; you can\'t undo emptying Trash. To keep your files instead of deleting them, contact your administrator about additional storage. Storage location: %1. The storage limit applies to all files at %1, not only files in this project.',
       path
     ),
     buttons: [Dialog.okButton({ label: trans.__('Close') })]

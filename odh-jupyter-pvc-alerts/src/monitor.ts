@@ -83,7 +83,7 @@ export class StorageMonitor {
         autoClose: false,
         actions: [
           {
-            label: this.trans.__('How to free up space'),
+            label: this.trans.__('How to free up notebook storage'),
             caption: this.trans.__(
               'View the storage location and cleanup tips'
             ),
